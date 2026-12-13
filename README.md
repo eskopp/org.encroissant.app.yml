@@ -13,6 +13,13 @@ flatpak install --user en-croissant.flatpak
 flatpak run org.encroissant.app
 ```
 
+Each release also contains `SHA256SUMS` and a signed build provenance attestation. Check a download with:
+
+```sh
+sha256sum --check SHA256SUMS
+gh attestation verify en-croissant.flatpak --repo eskopp/org.encroissant.app.yml
+```
+
 Only `x86_64` is supported, because upstream publishes no Linux ARM64 build.
 
 ## Build
