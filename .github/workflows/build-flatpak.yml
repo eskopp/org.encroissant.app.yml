@@ -44,6 +44,8 @@ jobs:
           bundle: en-croissant.flatpak
           manifest-path: org.encroissant.app.yml
           cache-key: flatpak-encroissant-${{ hashFiles('org.encroissant.app.yml') }}
+          # Artifacts of public repositories are downloadable, so only upload on release tags
+          upload-artifact: ${{ github.ref_type == 'tag' }}
 
       - name: Validate metainfo and desktop file
         run: |

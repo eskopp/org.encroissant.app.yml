@@ -6,7 +6,7 @@ This repository only contains the packaging. It is not affiliated with the En Cr
 
 ## Install
 
-Pushing a tag that starts with `v` builds the bundle and attaches `en-croissant.flatpak` to a [release](../../releases). This fork has not published a release yet, so build it yourself (see below) or take the bundle from a release once one exists:
+No release has been published yet, because licensing questions and runtime tests are still open (see [docs/STATUS.md](docs/STATUS.md)). Until then, build the Flatpak yourself (see below). Pushing a tag that starts with `v` builds the bundle and attaches `en-croissant.flatpak` to a [release](../../releases). To install such a bundle:
 
 ```sh
 flatpak install --user en-croissant.flatpak
@@ -53,6 +53,11 @@ docker buildx imagetools inspect ghcr.io/flathub-infra/flatpak-external-data-che
 ```
 
 Replace the digest in the workflow, and let the pull request build confirm it.
+
+## Documentation
+
+- [docs/STATUS.md](docs/STATUS.md): open licensing questions and runtime tests
+- [docs/SETUP.md](docs/SETUP.md): GitHub settings for the workflows, release tags and the policy for CI artifacts
 
 ## Sources
 
