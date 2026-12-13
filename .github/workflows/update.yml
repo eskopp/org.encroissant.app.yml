@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
 
       - name: Check for a new upstream release
-        uses: docker://ghcr.io/flathub-infra/flatpak-external-data-checker:latest
+        uses: docker://ghcr.io/flathub-infra/flatpak-external-data-checker@sha256:21ef668d3c80dd3dd96e80da0a17740ba4457b520b6cb37e4663a5a6393ee667
         env:
           GIT_AUTHOR_NAME: Flatpak External Data Checker
           GIT_COMMITTER_NAME: Flatpak External Data Checker

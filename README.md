@@ -37,6 +37,16 @@ GitHub does not start the build for pull requests created by the built-in token.
 
 To update by hand, change the `url` and the `sha256` of the deb in `org.encroissant.app.yml` and add a `<release>` entry to the metainfo. The build commands use a fixed file name and need no change.
 
+## Pinned references
+
+The workflows pin the build container (`build-flatpak.yml`) and the update checker container (`update.yml`) to image digests, and the metainfo pins the screenshot to a commit of the upstream site repository. Dependabot keeps the Actions current, but not these three. To refresh a container, look up the digest of its tag, for example:
+
+```sh
+docker buildx imagetools inspect ghcr.io/flathub-infra/flatpak-external-data-checker:latest
+```
+
+Replace the digest in the workflow, and let the pull request build confirm it.
+
 ## Sources
 
 - Application: <https://github.com/franciscoBSalgueiro/en-croissant>
