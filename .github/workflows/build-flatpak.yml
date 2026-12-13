@@ -26,12 +26,25 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check versions
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: .github/scripts/check-versions.sh "$TAG"
+
+      - name: Validate manifest
+        run: flatpak-builder --show-manifest org.encroissant.app.yml > /dev/null
+
       - name: Build Flatpak bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6
         with:
           bundle: en-croissant.flatpak
           manifest-path: org.encroissant.app.yml
           cache-key: flatpak-encroissant-${{ hashFiles('org.encroissant.app.yml') }}
+
+      - name: Validate metainfo and desktop file
+        run: |
+          appstreamcli validate --no-net flatpak_app/files/share/metainfo/org.encroissant.app.metainfo.xml
+          desktop-file-validate flatpak_app/files/share/applications/org.encroissant.app.desktop
 
   release:
     name: Publish GitHub Release
