@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.encroissant.app</id>
+  <name>En Croissant</name>
+  <summary>The Ultimate Chess Toolkit</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="org.encroissant">
+    <name>Francisco Salgueiro</name>
+  </developer>
+  <description>
+    <p>En Croissant is an open-source, cross-platform chess GUI that aims to be powerful, customizable and easy to use.</p>
+    <ul>
+      <li>Store and analyze your games from lichess.org and chess.com</li>
+      <li>Multi-engine analysis with support for all UCI engines</li>
+      <li>Prepare a repertoire and train it with spaced repetition</li>
+      <li>Simple engine and database installation and management</li>
+      <li>Absolute or partial position search in the database</li>
+    </ul>
+    <p>This is an unofficial Flatpak package of the official release. Packaging problems belong in the issue tracker of github.com/eskopp/org.encroissant.app.yml, problems in the application itself in the upstream issue tracker.</p>
+  </description>
+  <launchable type="desktop-id">org.encroissant.app.desktop</launchable>
+  <url type="homepage">https://www.encroissant.org</url>
+  <url type="bugtracker">https://github.com/franciscoBSalgueiro/en-croissant/issues</url>
+  <url type="vcs-browser">https://github.com/franciscoBSalgueiro/en-croissant</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Stockfish, Leela Chess Zero, and Komodo analyzing the same position</caption>
+      <image type="source">https://raw.githubusercontent.com/franciscoBSalgueiro/encroisssant-site/master/public/showcase.webp</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.16.2" date="2026-12-12">
+      <url type="details">https://github.com/franciscoBSalgueiro/en-croissant/releases/tag/v0.16.2</url>
+    </release>
+  </releases>
+</component>
