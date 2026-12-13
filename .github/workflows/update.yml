@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: update
+  cancel-in-progress: false
+
 jobs:
   update:
     name: Open update pull request
